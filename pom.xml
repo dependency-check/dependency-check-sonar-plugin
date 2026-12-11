@@ -53,8 +53,8 @@
     </developers>
 
     <scm>
-      <connection>scm:git:https://github.com/dependency-check/dependency-check-sonar-plugin</connection>
-      <developerConnection>scm:git:https://github.com/dependency-check/dependency-check-sonar-plugin</developerConnection>
+      <connection>scm:git:git@github.com:dependency-check/dependency-check-sonar-plugin.git</connection>
+      <developerConnection>scm:git:git@github.com:dependency-check/dependency-check-sonar-plugin.git</developerConnection>
       <url>https://github.com/dependency-check/dependency-check-sonar-plugin</url>
       <tag>HEAD</tag>
     </scm>
