@@ -35,7 +35,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -203,9 +203,9 @@ class DependencyCheckSensorTest {
 
         when(pathResolver.relativeFile(Mockito.any(File.class), Mockito.eq(config.get(DependencyCheckConstants.JSON_REPORT_PATH_PROPERTY).orElse(DependencyCheckConstants.JSON_REPORT_PATH_DEFAULT)))).thenReturn(sampleJsonExceptionReport);
         sensor.execute(context);
-        assertTrue(StringUtils.contains(analysisWarnings.get(0), "Dependency-Check - "));
-        assertTrue(StringUtils.contains(analysisWarnings.get(1),"Dependency-Check - "));
-        assertFalse(StringUtils.equals(analysisWarnings.get(0), analysisWarnings.get(1)));
+        assertTrue(Strings.CS.contains(analysisWarnings.get(0), "Dependency-Check - "));
+        assertTrue(Strings.CS.contains(analysisWarnings.get(1), "Dependency-Check - "));
+        assertFalse(Strings.CS.equals(analysisWarnings.get(0), analysisWarnings.get(1)));
         assertEquals(2, analysisWarnings.size());
     }
 

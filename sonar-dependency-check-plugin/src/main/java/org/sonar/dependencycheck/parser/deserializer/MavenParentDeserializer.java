@@ -21,7 +21,7 @@ package org.sonar.dependencycheck.parser.deserializer;
 
 import java.io.IOException;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.sonar.dependencycheck.reason.maven.MavenDependencyLocation;
 
 import com.fasterxml.jackson.core.JsonParser;
@@ -53,13 +53,13 @@ public class MavenParentDeserializer extends StdDeserializer<MavenDependencyLoca
         String artifactId = "";
         String version = "";
         while (jsonParser.nextToken() != JsonToken.END_OBJECT) {
-            if (StringUtils.equalsIgnoreCase("groupId", jsonParser.currentName())) {
+            if (Strings.CI.equals("groupId", jsonParser.currentName())) {
                 groupId = jsonParser.getValueAsString();
             }
-            if (StringUtils.equalsIgnoreCase("artifactId", jsonParser.currentName())) {
+            if (Strings.CI.equals("artifactId", jsonParser.currentName())) {
                 artifactId = jsonParser.getValueAsString();
             }
-            if (StringUtils.equalsIgnoreCase("version", jsonParser.currentName())) {
+            if (Strings.CI.equals("version", jsonParser.currentName())) {
                 version = jsonParser.getValueAsString();
             }
         }
