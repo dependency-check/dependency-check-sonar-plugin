@@ -24,6 +24,7 @@ import java.util.Comparator;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.sonar.api.issue.impact.Severity;
 import org.sonar.api.config.Configuration;
 import org.sonar.dependencycheck.parser.element.Dependency;
@@ -100,13 +101,13 @@ public final class DependencyCheckUtils {
      * @return score based on severity
      */
     public static Float severityToCVSSScore(String severity, Float critical, Float high, Float medium, Float low) {
-        if (critical >= 0 && StringUtils.equalsAnyIgnoreCase(severity, CRITICAL)) {
+        if (critical >= 0 && Strings.CI.equalsAny(severity, CRITICAL)) {
             return critical;
-        } else if (high >= 0 && StringUtils.equalsAnyIgnoreCase(severity, CRITICAL, HIGH)) {
+        } else if (high >= 0 && Strings.CI.equalsAny(severity, CRITICAL, HIGH)) {
             return high;
-        } else if (medium >= 0 && StringUtils.equalsAnyIgnoreCase(severity, CRITICAL, HIGH, MEDIUM, MODERATE)) {
+        } else if (medium >= 0 && Strings.CI.equalsAny(severity, CRITICAL, HIGH, MEDIUM, MODERATE)) {
             return medium;
-        } else if (low >= 0 && StringUtils.equalsAnyIgnoreCase(severity, CRITICAL, HIGH, MEDIUM, MODERATE, LOW)) {
+        } else if (low >= 0 && Strings.CI.equalsAny(severity, CRITICAL, HIGH, MEDIUM, MODERATE, LOW)) {
             return low;
         } else {
             return 0.0f;

@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.sonar.dependencycheck.reason.npm.NPMDependencyLocation;
 
 import com.fasterxml.jackson.core.JsonParser;
@@ -67,7 +67,7 @@ public class PackageLockDependencyDeserializer extends StdDeserializer<List<NPMD
         int depth = 0;
         while (!JsonToken.END_OBJECT.equals(jsonParser.nextToken()) || depth > 0) {
             // Check for version only at first level
-            if (StringUtils.equalsIgnoreCase("version", jsonParser.currentName()) && depth == 0) {
+            if (Strings.CI.equals("version", jsonParser.currentName()) && depth == 0) {
                 version = jsonParser.getValueAsString();
             }
             if (JsonToken.END_OBJECT.equals(jsonParser.getCurrentToken())) {

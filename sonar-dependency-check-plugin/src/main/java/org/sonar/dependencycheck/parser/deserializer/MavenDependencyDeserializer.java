@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.sonar.dependencycheck.reason.maven.MavenDependencyLocation;
 
 import com.fasterxml.jackson.core.JsonParser;
@@ -52,20 +52,20 @@ public class MavenDependencyDeserializer extends StdDeserializer<List<MavenDepen
     public List<MavenDependencyLocation> deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
         List<MavenDependencyLocation> mavenDependencies = new LinkedList<>();
         while (jsonParser.nextToken() != JsonToken.END_OBJECT) {
-            if (StringUtils.equalsIgnoreCase("dependency", jsonParser.currentName())) {
+            if (Strings.CI.equals("dependency", jsonParser.currentName())) {
                 // We found a dependency
                 String groupId = "";
                 String artifactId = "";
                 String version = "";
                 int startLineNr = jsonParser.currentLocation().getLineNr();
                 while (jsonParser.nextToken() != JsonToken.END_OBJECT) {
-                    if (StringUtils.equalsIgnoreCase("artifactId", jsonParser.currentName())) {
+                    if (Strings.CI.equals("artifactId", jsonParser.currentName())) {
                         artifactId = jsonParser.getValueAsString();
                     }
-                    if (StringUtils.equalsIgnoreCase("groupId", jsonParser.currentName())) {
+                    if (Strings.CI.equals("groupId", jsonParser.currentName())) {
                         groupId = jsonParser.getValueAsString();
                     }
-                    if (StringUtils.equalsIgnoreCase("version", jsonParser.currentName())) {
+                    if (Strings.CI.equals("version", jsonParser.currentName())) {
                         version = jsonParser.getValueAsString();
                     }
                 }

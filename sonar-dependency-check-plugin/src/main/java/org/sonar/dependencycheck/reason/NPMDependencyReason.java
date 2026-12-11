@@ -24,7 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
-import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.sonar.api.batch.fs.InputComponent;
@@ -96,11 +96,11 @@ public class NPMDependencyReason extends DependencyReason {
     }
 
     private Optional<TextRangeConfidence> checkNPMDependency(NPMDependency npmDependency, NPMDependencyLocation npmDependencyLocation) {
-        if (StringUtils.equals(npmDependency.getName(), npmDependencyLocation.getName())) {
+        if (Strings.CS.equals(npmDependency.getName(), npmDependencyLocation.getName())) {
             Optional<String> npmDepVersion = npmDependency.getVersion();
             Optional<String> npmDepLocVersion = npmDependencyLocation.getVersion();
             if (npmDepVersion.isPresent() && npmDepLocVersion.isPresent() &&
-                StringUtils.equals(npmDepVersion.get(), npmDepLocVersion.get())) {
+                Strings.CS.equals(npmDepVersion.get(), npmDepLocVersion.get())) {
                 LOGGER.debug("Found a name and version match in {}", packageLock);
                 return Optional.of(new TextRangeConfidence(packageLock.newRange(packageLock.selectLine(npmDependencyLocation.getStartLineNr()).start(), packageLock.selectLine(npmDependencyLocation.getEndLineNr()).end()), Confidence.HIGHEST));
             }
