@@ -8,7 +8,7 @@
     </parent>
     <groupId>org.sonarsource.owasp</groupId>
     <artifactId>sonar-dependency-check</artifactId>
-    <version>6.0.1</version>
+    <version>6.0.2-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>Dependency-Check for SonarQube</name>
     <description>Integrates Dependency-Check reports into SonarQube</description>
@@ -56,7 +56,7 @@
       <connection>scm:git:git@github.com:dependency-check/dependency-check-sonar-plugin.git</connection>
       <developerConnection>scm:git:git@github.com:dependency-check/dependency-check-sonar-plugin.git</developerConnection>
       <url>https://github.com/dependency-check/dependency-check-sonar-plugin</url>
-      <tag>6.0.1</tag>
+      <tag>HEAD</tag>
     </scm>
 
     <issueManagement>
